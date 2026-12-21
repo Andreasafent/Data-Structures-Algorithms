@@ -363,53 +363,193 @@ function countGoodWindows(arr, k, target){
 // Return the largest number of different values found in any window of k consecutive items.
 
 function maxDistinctInWindow(arr, k){
-    if(k > arr.length) return null;
+    if(k > arr.length || k === 0) return null;
 
-    // MAP INSTEAD OF SET
-    let tally = new Set();
-    let max = 0;
+    let tally = new Map();
 
     for (let i=0; i<k; i++){
-        if(!tally.has(arr[i])) tally.add(arr[i])
+        tally.set(arr[i], (tally.get(arr[i]) || 0) + 1)
     }
 
-    max = tally.size
+    let max = tally.size
 
-    // console.log(tally, max);
 
     for (let i=k; i<arr.length; i++){
-        tally.delete(arr[i-k]);
-        tally.add(arr[i]);
-        // console.log(tally);
+        let leavingItem = tally.get(arr[i-k])
+
+        tally.set(arr[i-k], --leavingItem);
+        if(leavingItem === 0) tally.delete(arr[i-k]);
+        tally.set(arr[i], (tally.get(arr[i]) || 0) + 1);
+
 
         if(tally.size > max) max = tally.size;
+        
     }
 
     return max;
 }
 
-console.log(maxDistinctInWindow([1, 2, 1, 3, 4, 2, 3], 4)) // 4
+// console.log(maxDistinctInWindow([1, 2, 1, 3, 4, 2, 3], 4)) // 4
 // console.log(maxDistinctInWindow([1, 1, 1, 1], 2))          // 1
 // console.log(maxDistinctInWindow([1, 2], 5))                // null
+// console.log(maxDistinctInWindow([1, 1, 2, 2], 2))           // 2
+// console.log(maxDistinctInWindow([5, 5, 5], 1))              // 1
+// console.log(maxDistinctInWindow([1, 2, 2, 3], 4))           // 3
+// console.log(maxDistinctInWindow([1, 1, 1, 1, 2, 3], 3))     // 3
+// console.log(maxDistinctInWindow([1, 2, 3, 1, 1, 1], 3))     // 3
+// console.log(maxDistinctInWindow([1, 2, 3, 3, 3, 3], 2))     // 2
+// console.log(maxDistinctInWindow([1, 2, 1, 2, 1], 2))        // 2
+// console.log(maxDistinctInWindow([0, 0, -1], 2))             // 2
+// console.log(maxDistinctInWindow([1, 2, 3, 4, 5], 3))        // 3
+// console.log(maxDistinctInWindow([], 1))                     // null
+// console.log(maxDistinctInWindow([1, 2, 3], 0))              // decide: null? 0?
 
 // 4. longestOnes(arr, k)   [variable window, a counter]
 // Given an array of 0s and 1s, you may flip at most k zeros into ones.
 // Return the length of the longest run of ones you can end up with.
-// longestOnes([1, 1, 0, 0, 1, 1, 1, 0, 1], 2)  // 6
-// longestOnes([1, 1, 1], 0)                    // 3
-// longestOnes([0, 0, 0], 0)                    // 0
-// longestOnes([0, 0], 1)                       // 1
+
+function longestOnes(arr, k){
+    let max = 0;
+    let start = 0;
+    let countZeros = 0;
+
+    for(let i=0; i<arr.length; i++){
+        // console.log(i);
+        
+        if(arr[i] === 0) countZeros++;
+        // console.log(countZeros);
+
+        while (countZeros > k){
+            if(arr[start] === 0) countZeros--;
+            start++;
+        }
+
+        if(i-start+1 > max) max = i-start+1;
+    }
+    return max;
+}
+
+// console.log(longestOnes([1, 1, 0, 0, 1, 1, 1, 0, 1], 2))  // 7
+// console.log(longestOnes([1, 1, 1], 0))                    // 3
+// console.log(longestOnes([0, 0, 0], 0))                    // 0
+// console.log(longestOnes([0, 0], 1))                       // 1
 
 // 5. countSubarraysBelow(arr, target)   [variable window, a running sum, counting]
 // Given an array of positive integers, return how many consecutive subarrays have a sum less than target.
-// countSubarraysBelow([2, 5, 6], 10)  // 4 ([2], [5], [6], [2,5])
-// countSubarraysBelow([1, 1, 1], 3)   // 5
-// countSubarraysBelow([10], 5)        // 0
+
+function countSubarraysBelow(arr, target){
+    let count = 0;
+    let start = 0;
+    let sum = 0;
+    
+    for(let i=0; i<arr.length; i++){
+        
+        sum+=arr[i];
+        
+        while(sum >= target){
+            sum-=arr[start];
+            start++;
+        }
+        
+        count += i-start+1
+    }
+
+    return count;
+}
+
+
+
+// console.log(countSubarraysBelow([2, 5, 6], 10))  // 4 ([2], [5], [6], [2,5])
+// console.log(countSubarraysBelow([1, 1, 1], 3))   // 5
+// console.log(countSubarraysBelow([10], 5))        // 0
+// console.log(countSubarraysBelow([1], 0))        // 0
 
 
 
 
+// 1. longestAtMostTwoEach(str)   [variable window, tally, shrink on a count]
+// Return the length of the longest substring in which no character appears more than twice.
 
+function longestAtMostTwoEach(str){
+    let max = 0;
+    let tally = new Map();
+    let start = 0;
+
+
+    for (let i=0; i<str.length; i++){
+        // console.log(str[i]);
+        tally.set(str[i], (tally.get(str[i]) || 0 ) + 1);
+        
+        while(tally.get(str[i]) > 2){
+            tally.set(str[start], tally.get(str[start]) - 1);
+            start++;
+        }
+
+        if(i-start+1 > max) max = i-start+1;
+    }
+
+
+    return max;
+
+}
+
+// console.log(longestAtMostTwoEach("aabbbcc"))   // 4
+// console.log(longestAtMostTwoEach("abcabc"))    // 6
+// console.log(longestAtMostTwoEach("aaaa"))      // 2
+// console.log(longestAtMostTwoEach("aabaa"))     // 3
+// console.log(longestAtMostTwoEach(""))          // 0
+// console.log(longestAtMostTwoEach("a"))        // 1   single character
+// console.log(longestAtMostTwoEach("aaabcd"))   // 5   the best window is at the very end ("aabcd")
+
+
+
+// 2. countProductBelow(arr, limit)   [variable window, running product, counting]
+// arr holds positive integers. Return how many contiguous subarrays have a product strictly less than limit.
+
+function countProductBelow(arr, limit){
+    if(limit <= 1) return 0;
+    let count = 0, product = 1, start = 0;
+
+    for (let i=0; i<arr.length; i++){
+        product *= arr[i]
+
+        while(product >= limit){
+            product /= arr[start];
+            start++
+        }
+
+        count += i-start+1;
+    }
+    return count;
+}
+
+// console.log(countProductBelow([10, 5, 2, 6], 100))   // 8
+// console.log(countProductBelow([1, 2, 3], 0))   // 0
+// console.log(countProductBelow([1, 1, 1], 1))   // 0
+// console.log(countProductBelow([1, 1, 1], 2))   // 6
+// console.log(countProductBelow([], 10))// 0   empty array
+// console.log(countProductBelow([100], 50))// 0   single item that is too big
+// console.log(countProductBelow([5], 10))// 1   single item that fits
+// console.log(countProductBelow([1, 100, 1], 50))// 2   a too-big item in the middle
+// console.log(countProductBelow([2, 3], 100))// 3   everything is valid, never shrinks
+
+
+
+// countAllDistinctWindows(arr, k)   [fixed window, tally with counts, counter]
+// Return how many windows of size k contain only distinct values (no repeats).
+
+function countAllDistinctWindows(arr, k){
+
+}
+
+
+
+console.log(countAllDistinctWindows([1, 2, 1, 3, 4], 3))   // 2
+console.log(countAllDistinctWindows([1, 2, 3, 1], 3))   // 2
+console.log(countAllDistinctWindows([1, 1, 1], 2))   // 0
+console.log(countAllDistinctWindows([1, 2, 3], 3))   // 1
+console.log(countAllDistinctWindows([5, 5], 1))   // 2
+console.log(countAllDistinctWindows([1, 2], 5))   // 0   no window fits
 
 
 
