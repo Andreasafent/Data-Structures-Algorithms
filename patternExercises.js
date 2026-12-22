@@ -539,10 +539,28 @@ function countProductBelow(arr, limit){
 // Return how many windows of size k contain only distinct values (no repeats).
 
 function countAllDistinctWindows(arr, k){
+    if (k > arr.length || k === 0) return 0;
 
+    let count = 0;
+    let tally = new Map();
+
+    for (let i=0; i<k; i++){
+        tally.set(arr[i], (tally.get(arr[i]) || 0) + 1)
+    }
+
+    if(tally.size === k) count++;
+
+    for (let i=k; i<arr.length; i++){
+        tally.set(arr[i], (tally.get(arr[i]) || 0) + 1);
+        tally.set(arr[i-k], tally.get(arr[i-k]) - 1);
+        
+        if(tally.get(arr[i-k]) === 0) tally.delete(arr[i-k]);
+
+        if(tally.size === k) count++;
+    }
+
+    return count;
 }
-
-
 
 console.log(countAllDistinctWindows([1, 2, 1, 3, 4], 3))   // 2
 console.log(countAllDistinctWindows([1, 2, 3, 1], 3))   // 2
@@ -550,6 +568,7 @@ console.log(countAllDistinctWindows([1, 1, 1], 2))   // 0
 console.log(countAllDistinctWindows([1, 2, 3], 3))   // 1
 console.log(countAllDistinctWindows([5, 5], 1))   // 2
 console.log(countAllDistinctWindows([1, 2], 5))   // 0   no window fits
+console.log(countAllDistinctWindows([1, 2], 0))   // 0   no window fits
 
 
 
