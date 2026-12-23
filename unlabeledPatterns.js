@@ -151,44 +151,218 @@ function bestWeek(sales, days){
 
 
 // 1. firstUnique(str)
-// Return the index of the first character that appears only once. If there is none, return -1.
-firstUnique("leetcode")       // 0
-firstUnique("loveleetcode")   // 2
-firstUnique("aabb")           // -1
-firstUnique("")               // -1
+// Given a string, find the first character that does not appear anywhere else in the string,
+// and return its index (starting from 0). If every character repeats, or the string is empty, return -1.
+
+function firstUnique(str){
+    let tally = new Map();
+
+    for (let i=0; i<str.length; i++){
+        tally.set(str[i], (tally.get(str[i]) || 0) + 1);
+    }
+
+    for (let i=0; i<str.length; i++){
+        if(tally.get(str[i]) === 1) return i;
+    }
+
+    return -1;
+}
+
+// console.log(firstUnique("leetcode"))       // 0
+// console.log(firstUnique("loveleetcode"))   // 2
+// console.log(firstUnique("aabb"))           // -1
+// console.log(firstUnique(""))               // -1
 
 // 2. pushZerosBack(arr)
-// Move all 0s to the end of the array, keeping the order of the other numbers.
-// Change the array itself (don't create a new one) and return it.
-pushZerosBack([0, 1, 0, 3, 12])   // [1, 3, 12, 0, 0]
-pushZerosBack([0, 0, 1])          // [1, 0, 0]
-pushZerosBack([1, 2])             // [1, 2]
-pushZerosBack([0])                // [0]
+// Given an array of numbers, move every 0 to the end of the array.
+// The non-zero numbers must stay in the same relative order as before.
+// Modify the original array itself (do not create a new array) and return it.
+// Aim for O(n) time and O(1) extra space.
+
+function pushZerosBack(arr){
+    let write = 0;
+
+    for (let i=0; i<arr.length; i++){
+        if(arr[i] !== 0){
+            [arr[i], arr[write]] = [arr[write], arr[i]];
+            write++;
+        }
+    }
+
+    return arr;
+
+}
+
+// console.log(pushZerosBack([0, 1, 0, 3, 12]))   // [1, 3, 12, 0, 0]
+// console.log(pushZerosBack([0, 0, 1]) )         // [1, 0, 0]
+// console.log(pushZerosBack([1, 2]))             // [1, 2]
+// console.log(pushZerosBack([0]))                // [0]
 
 // 3. dedupeInPlace(arr)
-// arr is sorted. Remove duplicates by rearranging the array itself, without a new array.
-// Return how many unique numbers there are. The first that many entries must be the unique values.
-dedupeInPlace([1, 1, 2])                          // 2
-dedupeInPlace([0, 0, 1, 1, 1, 2, 2, 3, 3, 4])     // 5
-dedupeInPlace([7])                                // 1
-dedupeInPlace([])                                 // 0
+// Given an array sorted in ascending order (it may contain duplicates),
+// rearrange the array itself so that its unique values, in order, are at the FRONT.
+// Do not create a new array. Return k, the number of unique values.
+// Only the first k entries of the array are checked. What is stored after position k does not matter.
+
+function dedupeInPlace(arr){
+    if(arr.length === 0) return 0;
+
+    let write = 1;
+
+    for(let i=1; i<arr.length; i++){
+        if(arr[i] !== arr[write-1]){
+            arr[write] = arr[i];
+            write++;
+        }
+    }
+
+    return write;
+}
+
+
+// console.log(dedupeInPlace([1, 1, 2]))                          // 2
+// console.log(dedupeInPlace([0, 0, 1, 1, 1, 2, 2, 3, 3, 4]))     // 5
+// console.log(dedupeInPlace([7])  )                              // 1
+// console.log(dedupeInPlace([]))                                 // 0
+
+
+
+
+
+
+
+
+// ---------------------------------------------------------------
+// 1. removeValue(arr, val)
+// Given an array of numbers and a number val, remove every occurrence of val from the array.
+// The other numbers must keep their original order.
+// Do not create a new array: rearrange arr itself. Aim for O(n) time and O(1) extra space.
+// Return k, the number of elements that are NOT equal to val.
+// Checked: the returned k, and that the first k entries are the remaining numbers in their original order.
+// Not checked: anything after position k.
+
+function removeValue(arr,val){
+    let write = 0;
+
+    for(let i=0; i<arr.length; i++){
+        if(arr[i] !== val){
+            [arr[i], arr[write]] = [arr[write], arr[i]];
+            write++;
+        }
+    }
+
+    return write;
+}
+
+
+
+
+// console.log(removeValue([3, 2, 2, 3], 3));              // returns 2, first 2 entries: [2, 2]
+// console.log(removeValue([0, 1, 2, 2, 3, 0, 4, 2], 2));  // returns 5, first 5 entries: [0, 1, 3, 0, 4]
+// console.log(removeValue([5], 5));                       // returns 0 (no entries are checked)
+// console.log(removeValue([5], 1));                       // returns 1, first entry: [5]
+// console.log(removeValue([], 1));                        // returns 0
+
+// ---------------------------------------------------------------
+// 2. collapseSpaces(chars)
+// chars is an array of single characters, for example ['a', ' ', 'b'].
+// Replace every run of two or more consecutive spaces with a single space.
+// A run at the start or at the end of the array also becomes a single space (it is not removed).
+// Do not create a new array. Aim for O(n) time and O(1) extra space.
+// Return k, the length of the result.
+// Checked: the returned k, and that the first k entries are the collapsed result.
+// Not checked: anything after position k.
+
+function collapseSpaces(chars){
+    let write = 0;
+
+    for (let i=0; i<chars.length; i++){
+        if(chars[i] !== ' ' || chars[i+1] !== ' '){
+            chars[write] = chars[i]
+            write++;
+        }
+        console.log(chars);
+    }
+
+    return write;
+}
+
+console.log(collapseSpaces(['a', ' ', ' ', 'b']))                       // returns 3, first 3 entries: ['a', ' ', 'b']
+// console.log(collapseSpaces([' ', 'a', ' ', ' ', ' ', 'b', ' ']))    // returns 5, first 5 entries: [' ', 'a', ' ', 'b', ' ']
+// console.log(collapseSpaces([' ', ' ', ' ']))                        // returns 1, first entry: [' ']
+// console.log(collapseSpaces(['x']))                                  // returns 1, first entry: ['x']
+// console.log(collapseSpaces([]))                                     // returns 0
+
+// ---------------------------------------------------------------
+// 3. dedupeAtMostTwo(arr)
+// arr is an array of numbers sorted in ascending order. It may contain duplicates.
+// Rearrange arr itself so that every value appears at most TWICE.
+// If a value appears 3 or more times, keep only the first two copies. The order stays ascending.
+// Do not create a new array. Aim for O(n) time and O(1) extra space.
+// Return k, the length of the result.
+// Checked: the returned k, and that the first k entries are the result in ascending order.
+// Not checked: anything after position k.
+
+
+
+// dedupeAtMostTwo([1, 1, 1, 2, 2, 3])                 //   returns 5, first 5 entries: [1, 1, 2, 2, 3]
+// dedupeAtMostTwo([0, 0, 1, 1, 1, 1, 2, 3, 3])        //   returns 7, first 7 entries: [0, 0, 1, 1, 2, 3, 3]
+// dedupeAtMostTwo([2, 2, 2])                          // returns 2, first 2 entries: [2, 2]
+// dedupeAtMostTwo([4])                                // returns 1, first entry: [4]
+// dedupeAtMostTwo([])                                 // returns 0
+
+// ---------------------------------------------------------------
+// 4. keepSingles(arr)
+// arr is an array of numbers sorted in ascending order. It may contain duplicates.
+// Remove EVERY value that appears more than once, so not even one copy of it stays.
+// Keep only the values that appear exactly once in the original array. The order stays ascending.
+// Do not create a new array. Aim for O(n) time and O(1) extra space.
+// Return k, the number of values kept.
+// Checked: the returned k, and that the first k entries are the kept values in ascending order.
+// Not checked: anything after position k.
+
+
+
+// keepSingles([1, 1, 2, 3, 3, 4])         //   returns 2, first 2 entries: [2, 4]
+// keepSingles([1, 2, 2, 3, 3, 3, 4])      //   returns 2, first 2 entries: [1, 4]
+// keepSingles([1, 2, 3])                  // returns 3, first 3 entries: [1, 2, 3]
+// keepSingles([5, 5, 5])                  // returns 0
+// keepSingles([7])                        // returns 1, first entry: [7]
+// keepSingles([])                         // returns 0
+
+// ---------------------------------------------------------------
+// 5. compressRuns(chars)
+// chars is an array of single characters, for example ['a', 'a', 'b'].
+// Compress it in place, run by run. A run is a group of the same character in consecutive positions.
+// For each run: write the character once. If the run has length 2 or more, also write the run's length
+// right after it, one digit per entry (a run of length 12 is written as '1', '2' in two separate entries).
+// A run of length 1 is written as just the character, with no number.
+// Do not create a new array. Aim for O(n) time and O(1) extra space.
+// Return k, the length of the compressed result.
+// Checked: the returned k, and that the first k entries are the compressed result.
+// Not checked: anything after position k.
+// compressRuns(['a', 'a', 'b', 'b', 'c', 'c', 'c'])                                   //   returns 6, first 6 entries: ['a', '2', 'b', '2', 'c',       '3']
+// compressRuns(['a'])                                                                 //   returns 1, first entry: ['a']
+// compressRuns(['a', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b'])     //   (an 'a', then twelve 'b' characters) returns 4, first 4 entries: ['a',
+
 
 
 
 // 4. commonItems(a, b)
-// a and b are sorted arrays. Return the values that appear in both, with no repeats in the result.
-commonItems([1, 2, 2, 3, 4], [2, 2, 4, 6])   // [2, 4]
-commonItems([1, 2], [3, 4])                  // []
-commonItems([], [1])                         // []
-commonItems([1, 1, 1], [1, 1])               // [1]
+// Given two arrays sorted in ascending order (each may contain duplicates),
+// return a NEW array of the values that appear in both arrays.
+// Each value should appear only once in the result, and the result should be in ascending order.
+// console.log(commonItems([1, 2, 2, 3, 4], [2, 2, 4, 6]))   // [2, 4]
+// console.log(commonItems([1, 2], [3, 4]))                  // []
+// console.log(commonItems([], [1]))                         // []
+// console.log(commonItems([1, 1, 1], [1, 1]) )              // [1]
 
 
 // 5. squareSorted(arr)
-// arr is sorted from smallest to largest and may contain negatives.
-// Return the squares of its numbers, also sorted. Aim for O(n).
-squareSorted([-4, -1, 0, 3, 10])   // [0, 1, 9, 16, 100]
-squareSorted([-7, -3, 2, 3, 11])   // [4, 9, 9, 49, 121]
-squareSorted([])                   // []
-
-
-
+// Given an array of integers sorted in ascending order (it may contain negatives),
+// return a NEW array containing the square of each number, also sorted in ascending order.
+// Note: the input is sorted, but its squares are not automatically sorted (-4 squared is bigger than 0 squared).
+// Squaring everything and then sorting works, but aim for O(n) time.
+// console.log(squareSorted([-4, -1, 0, 3, 10]))   // [0, 1, 9, 16, 100]
+// console.log(squareSorted([-7, -3, 2, 3, 11]) )  // [4, 9, 9, 49, 121]
+// console.log(squareSorted([]))                   // []
