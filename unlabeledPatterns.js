@@ -183,14 +183,14 @@ function pushZerosBack(arr){
     let write = 0;
 
     for (let i=0; i<arr.length; i++){
+        // console.log(arr[i]);
         if(arr[i] !== 0){
             [arr[i], arr[write]] = [arr[write], arr[i]];
             write++;
         }
+        // console.log(arr);
     }
-
     return arr;
-
 }
 
 // console.log(pushZerosBack([0, 1, 0, 3, 12]))   // [1, 3, 12, 0, 0]
@@ -205,17 +205,14 @@ function pushZerosBack(arr){
 // Only the first k entries of the array are checked. What is stored after position k does not matter.
 
 function dedupeInPlace(arr){
-    if(arr.length === 0) return 0;
+    let write = 0;
 
-    let write = 1;
-
-    for(let i=1; i<arr.length; i++){
-        if(arr[i] !== arr[write-1]){
-            arr[write] = arr[i];
+    for (let i=0; i<arr.length; i++){
+        if(arr[i] !== arr[i+1]){
+            arr[i] = arr[write];
             write++;
         }
     }
-
     return write;
 }
 
@@ -243,25 +240,24 @@ function dedupeInPlace(arr){
 
 function removeValue(arr,val){
     let write = 0;
-
-    for(let i=0; i<arr.length; i++){
+    
+    for (let i=0; i<arr.length; i++){
         if(arr[i] !== val){
-            [arr[i], arr[write]] = [arr[write], arr[i]];
+            arr[write] = arr[i];
             write++;
         }
     }
-
     return write;
 }
 
 
 
 
-// console.log(removeValue([3, 2, 2, 3], 3));              // returns 2, first 2 entries: [2, 2]
-// console.log(removeValue([0, 1, 2, 2, 3, 0, 4, 2], 2));  // returns 5, first 5 entries: [0, 1, 3, 0, 4]
-// console.log(removeValue([5], 5));                       // returns 0 (no entries are checked)
-// console.log(removeValue([5], 1));                       // returns 1, first entry: [5]
-// console.log(removeValue([], 1));                        // returns 0
+// console.log(removeValue([3, 2, 2, 3], 3));                  // returns 2, first 2 entries: [2, 2]
+// console.log(removeValue([0, 1, 2, 2, 3, 0, 4, 2], 2));      // returns 5, first 5 entries: [0, 1, 3, 0, 4]
+// console.log(removeValue([5], 5));                           // returns 0 (no entries are checked)
+// console.log(removeValue([5], 1));                           // returns 1, first entry: [5]
+// console.log(removeValue([], 1));                            // returns 0
 
 // ---------------------------------------------------------------
 // 2. collapseSpaces(chars)
@@ -274,17 +270,7 @@ function removeValue(arr,val){
 // Not checked: anything after position k.
 
 function collapseSpaces(chars){
-    let write = 0;
-
-    for (let i=0; i<chars.length; i++){
-        if(chars[i] !== ' ' || chars[i+1] !== ' '){
-            chars[write] = chars[i]
-            write++;
-        }
-        console.log(chars);
-    }
-
-    return write;
+    
 }
 
 console.log(collapseSpaces(['a', ' ', ' ', 'b']))                       // returns 3, first 3 entries: ['a', ' ', 'b']
