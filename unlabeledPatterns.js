@@ -158,7 +158,7 @@ function firstUnique(str){
     let tally = new Map();
 
     for (let i=0; i<str.length; i++){
-        tally.set(str[i], (tally.get(str[i]) || 0) + 1);
+        tally.set(str[i], (tally.get(str[i]) || 0) +1);
     }
 
     for (let i=0; i<str.length; i++){
@@ -168,10 +168,10 @@ function firstUnique(str){
     return -1;
 }
 
-// console.log(firstUnique("leetcode"))       // 0
-// console.log(firstUnique("loveleetcode"))   // 2
-// console.log(firstUnique("aabb"))           // -1
-// console.log(firstUnique(""))               // -1
+// console.log(firstUnique("leetcode"))            // 0
+// console.log(firstUnique("loveleetcode"))     // 2
+// console.log(firstUnique("aabb"))             // -1
+// console.log(firstUnique(""))                 // -1
 
 // 2. pushZerosBack(arr)
 // Given an array of numbers, move every 0 to the end of the array.
@@ -226,9 +226,6 @@ function dedupeInPlace(arr){
 
 
 
-
-
-
 // ---------------------------------------------------------------
 // 1. removeValue(arr, val)
 // Given an array of numbers and a number val, remove every occurrence of val from the array.
@@ -240,24 +237,23 @@ function dedupeInPlace(arr){
 
 function removeValue(arr,val){
     let write = 0;
-    
+
     for (let i=0; i<arr.length; i++){
         if(arr[i] !== val){
             arr[write] = arr[i];
             write++;
         }
     }
+
     return write;
 }
 
 
-
-
-// console.log(removeValue([3, 2, 2, 3], 3));                  // returns 2, first 2 entries: [2, 2]
-// console.log(removeValue([0, 1, 2, 2, 3, 0, 4, 2], 2));      // returns 5, first 5 entries: [0, 1, 3, 0, 4]
-// console.log(removeValue([5], 5));                           // returns 0 (no entries are checked)
-// console.log(removeValue([5], 1));                           // returns 1, first entry: [5]
-// console.log(removeValue([], 1));                            // returns 0
+// console.log(removeValue([3, 2, 2, 3], 3));                      // returns 2, first 2 entries: [2, 2]
+// console.log(removeValue([0, 1, 2, 2, 3, 0, 4, 2], 2));          // returns 5, first 5 entries: [0, 1, 3, 0, 4]
+// console.log(removeValue([5], 5));                               // returns 0 (no entries are checked)
+// console.log(removeValue([5], 1));                               // returns 1, first entry: [5]
+// console.log(removeValue([], 1));                                // returns 0
 
 // ---------------------------------------------------------------
 // 2. collapseSpaces(chars)
@@ -270,14 +266,24 @@ function removeValue(arr,val){
 // Not checked: anything after position k.
 
 function collapseSpaces(chars){
-    
+    let write = 0;
+
+    for (let i=0; i<chars.length; i++){
+        if(chars[i] !== ' ' || chars[i+1] !== ' '){
+            chars[write] = chars[i];
+            write++;
+        }
+    }
+    console.log(chars);
+
+    return write;
 }
 
-console.log(collapseSpaces(['a', ' ', ' ', 'b']))                       // returns 3, first 3 entries: ['a', ' ', 'b']
-// console.log(collapseSpaces([' ', 'a', ' ', ' ', ' ', 'b', ' ']))    // returns 5, first 5 entries: [' ', 'a', ' ', 'b', ' ']
-// console.log(collapseSpaces([' ', ' ', ' ']))                        // returns 1, first entry: [' ']
-// console.log(collapseSpaces(['x']))                                  // returns 1, first entry: ['x']
-// console.log(collapseSpaces([]))                                     // returns 0
+// console.log(collapseSpaces(['a', ' ', ' ', 'b']))                       // returns 3, first 3 entries: ['a', ' ', 'b']
+// console.log(collapseSpaces([' ', 'a', ' ', ' ', ' ', 'b', ' ']))        // returns 5, first 5 entries: [' ', 'a', ' ', 'b', ' ']
+// console.log(collapseSpaces([' ', ' ', ' ']))                            // returns 1, first entry: [' ']
+// console.log(collapseSpaces(['x']))                                      // returns 1, first entry: ['x']
+// console.log(collapseSpaces([]))                                         // returns 0
 
 // ---------------------------------------------------------------
 // 3. dedupeAtMostTwo(arr)
@@ -289,13 +295,23 @@ console.log(collapseSpaces(['a', ' ', ' ', 'b']))                       // retur
 // Checked: the returned k, and that the first k entries are the result in ascending order.
 // Not checked: anything after position k.
 
+function dedupeAtMostTwo(arr){
+    let write = 0;
 
+    for (let i=0; i<arr.length; i++){
+        if(arr[i+2] !== arr[i]){
+            arr[write] = arr[i];
+            write++;
+        }
+    }
+    return write;
+}
 
-// dedupeAtMostTwo([1, 1, 1, 2, 2, 3])                 //   returns 5, first 5 entries: [1, 1, 2, 2, 3]
-// dedupeAtMostTwo([0, 0, 1, 1, 1, 1, 2, 3, 3])        //   returns 7, first 7 entries: [0, 0, 1, 1, 2, 3, 3]
-// dedupeAtMostTwo([2, 2, 2])                          // returns 2, first 2 entries: [2, 2]
-// dedupeAtMostTwo([4])                                // returns 1, first entry: [4]
-// dedupeAtMostTwo([])                                 // returns 0
+// console.log(dedupeAtMostTwo([1, 1, 1, 2, 2, 3]))                     //   returns 5, first 5 entries: [1, 1, 2, 2, 3]
+// console.log(dedupeAtMostTwo([0, 0, 1, 1, 1, 1, 2, 3, 3]))         //   returns 7, first 7 entries: [0, 0, 1, 1, 2, 3, 3]
+// console.log(dedupeAtMostTwo([2, 2, 2])                  )         // returns 2, first 2 entries: [2, 2]
+// console.log(dedupeAtMostTwo([4])                        )         // returns 1, first entry: [4]
+// console.log(dedupeAtMostTwo([])                         )         // returns 0
 
 // ---------------------------------------------------------------
 // 4. keepSingles(arr)
@@ -307,14 +323,25 @@ console.log(collapseSpaces(['a', ' ', ' ', 'b']))                       // retur
 // Checked: the returned k, and that the first k entries are the kept values in ascending order.
 // Not checked: anything after position k.
 
+function keepSingles(arr){
+    let write = 0;
 
+    for (let i=0; i<arr.length; i++){
+        if(arr[i-1] !== arr[i] && arr[i+1] !== arr[i]){
+            arr[write] = arr[i];
+            write++;
+        }
+    }
 
-// keepSingles([1, 1, 2, 3, 3, 4])         //   returns 2, first 2 entries: [2, 4]
-// keepSingles([1, 2, 2, 3, 3, 3, 4])      //   returns 2, first 2 entries: [1, 4]
-// keepSingles([1, 2, 3])                  // returns 3, first 3 entries: [1, 2, 3]
-// keepSingles([5, 5, 5])                  // returns 0
-// keepSingles([7])                        // returns 1, first entry: [7]
-// keepSingles([])                         // returns 0
+    return write;
+}
+
+// console.log(keepSingles([1, 1, 2, 3, 3, 4])    )     //   returns 2, first 2 entries: [2, 4]
+// console.log(keepSingles([1, 2, 2, 3, 3, 3, 4]) )     //   returns 2, first 2 entries: [1, 4]
+// console.log(keepSingles([1, 2, 3])             )     // returns 3, first 3 entries: [1, 2, 3]
+// console.log(keepSingles([5, 5, 5])             )     // returns 0
+// console.log(keepSingles([7])                   )     // returns 1, first entry: [7]
+// console.log(keepSingles([])                    )     // returns 0
 
 // ---------------------------------------------------------------
 // 5. compressRuns(chars)
@@ -327,9 +354,38 @@ console.log(collapseSpaces(['a', ' ', ' ', 'b']))                       // retur
 // Return k, the length of the compressed result.
 // Checked: the returned k, and that the first k entries are the compressed result.
 // Not checked: anything after position k.
-// compressRuns(['a', 'a', 'b', 'b', 'c', 'c', 'c'])                                   //   returns 6, first 6 entries: ['a', '2', 'b', '2', 'c',       '3']
-// compressRuns(['a'])                                                                 //   returns 1, first entry: ['a']
-// compressRuns(['a', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b'])     //   (an 'a', then twelve 'b' characters) returns 4, first 4 entries: ['a',
+
+function compressRuns(chars){
+    let write = 0;
+    let pointer = 0;
+    let i=0;
+
+    while (i < chars.length){
+        pointer = i;
+        while(chars[pointer] === chars[i]){
+            pointer++;
+        }
+        chars[write] = chars[i];
+        write++;
+        if(pointer-i >= 2) {
+            let length = (pointer-i).toString();
+            
+            for (let j=0; j<length.length; j++){
+                
+                chars[write] = length[j];
+                write++;
+            }
+        }
+        i = pointer;
+    }
+    
+    return write;
+    
+}
+
+// console.log(compressRuns(['a', 'a', 'b', 'b', 'c', 'c', 'c'])                              )     //   returns 6, first 6 entries: ['a', '2', 'b', '2', 'c',       '3']
+// console.log(compressRuns(['a'])                                                            )     //   returns 1, first entry: ['a']
+// console.log(compressRuns(['a', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b']))     //   (an 'a', then twelve 'b' characters) returns 4, first 4 entries: ['a',
 
 
 
@@ -338,6 +394,31 @@ console.log(collapseSpaces(['a', ' ', ' ', 'b']))                       // retur
 // Given two arrays sorted in ascending order (each may contain duplicates),
 // return a NEW array of the values that appear in both arrays.
 // Each value should appear only once in the result, and the result should be in ascending order.
+
+function commonItems(a, b){
+    let pointerA = 0;
+    let pointerB = 0;
+    let finalArr = [];
+
+    while (pointerA < a.length && pointerB < b.length){
+        // console.log(`Pointer A: ${a[pointerA]}, PointerB = ${b[pointerB]}`);
+        if(a[pointerA] === b[pointerB]){
+            if(finalArr[finalArr.length-1] !== a[pointerA]) finalArr.push(a[pointerA]);
+            pointerA++;
+            pointerB++;
+        } else if(a[pointerA] >= b[pointerB]){
+            pointerB++;
+        } else{
+            pointerA++;
+        }
+        // console.log(finalArr);
+    }
+
+    return finalArr;
+    
+}
+
+
 // console.log(commonItems([1, 2, 2, 3, 4], [2, 2, 4, 6]))   // [2, 4]
 // console.log(commonItems([1, 2], [3, 4]))                  // []
 // console.log(commonItems([], [1]))                         // []
@@ -349,6 +430,33 @@ console.log(collapseSpaces(['a', ' ', ' ', 'b']))                       // retur
 // return a NEW array containing the square of each number, also sorted in ascending order.
 // Note: the input is sorted, but its squares are not automatically sorted (-4 squared is bigger than 0 squared).
 // Squaring everything and then sorting works, but aim for O(n) time.
-// console.log(squareSorted([-4, -1, 0, 3, 10]))   // [0, 1, 9, 16, 100]
-// console.log(squareSorted([-7, -3, 2, 3, 11]) )  // [4, 9, 9, 49, 121]
-// console.log(squareSorted([]))                   // []
+
+
+function squareSorted(arr){
+    let left = 0;
+    let right = arr.length-1;
+    let finalArr = new Array(arr.length);
+    let pointer = finalArr.length - 1;
+
+    // return Math.max(arr[left]**2, arr[right]**2);
+
+    while (left <= right){
+        let leftSquared = arr[left]**2;
+        let rightSquared = arr[right]**2;
+
+        // console.log(leftSquared, rightSquared);
+
+        finalArr[pointer] = Math.max(leftSquared, rightSquared)
+        if(leftSquared > rightSquared) left++;
+        else right--;
+        
+        pointer--;
+
+    }
+    return finalArr;
+}
+
+
+console.log(squareSorted([-4, -1, 0, 3, 10]))   // [0, 1, 9, 16, 100]
+console.log(squareSorted([-7, -3, 2, 3, 11]) )  // [4, 9, 9, 49, 121]
+console.log(squareSorted([]))                   // []
