@@ -60,11 +60,11 @@ function isSubsequence(s, t) {
     return pointerS === s.length;
 }
 
-console.log(isSubsequence("abc", "ahbgdc")); // true
-console.log(isSubsequence("axc", "ahbgdc")); // false
-console.log(isSubsequence("", "abc"));       // true
-console.log(isSubsequence("a", ""));         // false
-console.log(isSubsequence("", ""));          // true
+// console.log(isSubsequence("abc", "ahbgdc")); // true
+// console.log(isSubsequence("axc", "ahbgdc")); // false
+// console.log(isSubsequence("", "abc"));       // true
+// console.log(isSubsequence("a", ""));         // false
+// console.log(isSubsequence("", ""));          // true
 
 
 // ------------------------------------------------------------
@@ -79,7 +79,17 @@ console.log(isSubsequence("", ""));          // true
 // Checked: the returned k, that the first k entries are all even,
 // that the rest are all odd, and that no value was lost or added.
 function evensFirst(arr) {
-    // your code here
+    let write = 0;
+
+    for(let i=0; i<arr.length; i++){
+        if(arr[i]%2 === 0){
+            [arr[i], arr[write]] = [arr[write], arr[i]]
+            write++;
+        }
+    }
+
+    return write;
+
 }
 
 // let e1 = [3, 1, 2, 4];
@@ -104,12 +114,24 @@ function evensFirst(arr) {
 // Up to 100,000 elements, so O(n^2) is too slow.
 //
 // Checked: only the returned number.
+
 function countPairsWithSum(arr, target) {
-    // your code here
+    let count = 0;
+    let remainder;
+    const seen = new Map();
+
+    for (let i of arr){
+        remainder = target - i;
+        
+        count+=seen.get(remainder) || 0;     
+        seen.set(i, (seen.get(i) || 0) + 1);
+    }
+
+    return count;
 }
 
 // console.log(countPairsWithSum([1, 5, 7, -1, 5], 6)); // 3   (positions 0+1, 0+4, 2+3)
-// console.log(countPairsWithSum([3, 3, 3], 6));        // 3
+// console.log(countPairsWithSum([3, 3, 3], 6));           // 3
 // console.log(countPairsWithSum([1, 2, 3], 10));       // 0
 // console.log(countPairsWithSum([3], 6));              // 0
 // console.log(countPairsWithSum([], 3));               // 0
@@ -123,10 +145,24 @@ function countPairsWithSum(arr, target) {
 // Return the length of the shortest contiguous subarray whose sum
 // is AT LEAST target. If there is none, return 0.
 // O(n) time.
-//
 // Checked: only the returned length.
+
 function shortestWindow(arr, target) {
-    // your code here
+    let shortest = Infinity;
+    let sum = 0;
+    let start = 0;
+
+    for(let i=0; i<arr.length; i++){
+        sum+=arr[i];
+
+        while(sum >= target){
+            if(i-start+1 < shortest) shortest = i-start+1;
+            sum-=arr[start];
+            start++;
+        }
+    }
+
+    return shortest === Infinity ? 0 : shortest;
 }
 
 // console.log(shortestWindow([2, 3, 1, 2, 4, 3], 7)); // 2   ([4,3])
@@ -147,12 +183,43 @@ function shortestWindow(arr, target) {
 // Aim for O(n^2). You may reorder or copy arr.
 //
 // Checked: only the returned number.
+
 function zeroTriplets(arr) {
-    // your code here
+    arr.sort(function(a, b) {
+        return a - b;
+    });
+    let count = 0;
+
+    for (let i=0; i<arr.length; i++){
+        if(arr[i-1] !== arr[i]){
+            let left = i+1;
+            let right = arr.length-1;
+            // console.log(arr[i], arr[left], arr[right]);
+            while (left < right){
+    
+                let sum = arr[i] + arr[left] + arr[right];
+                if(sum > 0) right--;
+                else if(sum < 0) left++;
+                else {
+                    count++;
+                    right--;
+                    left++;
+                    while(arr[right+1] === arr[right]){
+                        right--;
+                    }
+                    while(arr[left-1] === arr[left]){
+                        left++;
+                    }
+                }
+            }
+        }
+    }
+
+    return count;
 }
 
-// console.log(zeroTriplets([-1, 0, 1, 2, -1, -4])); // 2   ([-1,-1,2] and [-1,0,1])
-// console.log(zeroTriplets([-2, 0, 1, 1, 2]));      // 2   ([-2,0,2] and [-2,1,1])
-// console.log(zeroTriplets([0, 0, 0, 0]));          // 1
-// console.log(zeroTriplets([1, 2, -2, -1]));        // 0
-// console.log(zeroTriplets([]));                    // 0
+console.log(zeroTriplets([-1, 0, 1, 2, -1, -4])); // 2   ([-1,-1,2] and [-1,0,1])
+console.log(zeroTriplets([-2, 0, 1, 1, 2]));      // 2   ([-2,0,2] and [-2,1,1])
+console.log(zeroTriplets([0, 0, 0, 0]));          // 1
+console.log(zeroTriplets([1, 2, -2, -1]));        // 0
+console.log(zeroTriplets([]));                    // 0

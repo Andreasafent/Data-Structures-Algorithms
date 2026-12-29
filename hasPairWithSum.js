@@ -5,22 +5,22 @@
 // output is true/false
 
 // O(n2)
-function hasPairWithSum(arr, target){
-    let remainder;
+// function hasPairWithSum(arr, target){
+//     let remainder;
 
-    for(let i=0; i<arr.length; i++){
-        remainder = target - arr[i];
+//     for(let i=0; i<arr.length; i++){
+//         remainder = target - arr[i];
 
-        for (let j=i+1; j<arr.length; j++){
-            if(arr[j]===remainder){
-                return true;
-            }
-        }
-    }
+//         for (let j=i+1; j<arr.length; j++){
+//             if(arr[j]===remainder){
+//                 return true;
+//             }
+//         }
+//     }
 
-    return false;
+//     return false;
 
-}
+// }
 
 
 
