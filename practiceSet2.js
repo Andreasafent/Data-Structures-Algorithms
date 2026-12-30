@@ -218,8 +218,59 @@ function zeroTriplets(arr) {
     return count;
 }
 
-console.log(zeroTriplets([-1, 0, 1, 2, -1, -4])); // 2   ([-1,-1,2] and [-1,0,1])
-console.log(zeroTriplets([-2, 0, 1, 1, 2]));      // 2   ([-2,0,2] and [-2,1,1])
-console.log(zeroTriplets([0, 0, 0, 0]));          // 1
-console.log(zeroTriplets([1, 2, -2, -1]));        // 0
-console.log(zeroTriplets([]));                    // 0
+// console.log(zeroTriplets([-1, 0, 1, 2, -1, -4])); // 2   ([-1,-1,2] and [-1,0,1])
+// console.log(zeroTriplets([-2, 0, 1, 1, 2]));      // 2   ([-2,0,2] and [-2,1,1])
+// console.log(zeroTriplets([0, 0, 0, 0]));          // 1
+// console.log(zeroTriplets([1, 2, -2, -1]));        // 0
+// console.log(zeroTriplets([]));                    // 0
+
+
+// function exponential(rate){
+//     sum = 0;
+//     for (let i=1; i<=52; i++){
+//         sum += i*rate
+//         console.log(`${i}η εβδομάδα: ${i*rate}`);
+//     }
+
+//     console.log(`Σύνολο: ${sum}`);
+// }
+
+// // exponential(4);
+
+
+// function exponential2(q1, q2, q3, q4){
+//     sum = 0;
+//     sumq1 = 0;
+//     sumq2 = 0;
+//     sumq3 = 0;
+//     sumq4 = 0;
+
+//     for (let i=1; i<=52; i++){
+//         if(i<=13){
+//             sumq1 += i*q1;
+//             sum += i*q1;
+//             console.log(`${i}η εβδομάδα: ${i*q1}`);
+//             if(i===13) console.log(`Q1: ${sumq1}`);
+//         } else if(i<=26){
+//             sumq2 += i*q2;
+//             sum += i*q2;
+//             console.log(`${i}η εβδομάδα: ${i*q2}`);
+//             if(i===26) console.log(`Q2: ${sumq2}`);
+//         } else if(i<=39){
+//             sumq3 += i*q3;
+//             sum += i*q3;
+//             console.log(`${i}η εβδομάδα: ${i*q3}`);
+//             if(i===39) console.log(`Q3: ${sumq3}`);
+//         } else if(i<=52){
+//             sumq4 += i*q4;
+//             sum += i*q4;
+//             console.log(`${i}η εβδομάδα: ${i*q4}`);
+//             if(i===52) console.log(`Q4: ${sumq4}`);
+//         }
+//     }
+//     // console.log(`Σύνολο Q1: ${sumq1}`);
+
+//     console.log(`Σύνολο: ${sum}`);
+// }
+
+// exponential2(2,2,2,2)
